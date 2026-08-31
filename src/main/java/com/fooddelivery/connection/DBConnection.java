@@ -20,7 +20,7 @@ public class DBConnection {
             String password = System.getenv("DB_PASSWORD");
 
             String url = "jdbc:mysql://" + host + ":" + port + "/" + database
-                    + "?useSSL=true&requireSSL=true";
+                    + "?sslMode=REQUIRED";
 
             con = DriverManager.getConnection(
                     url,
