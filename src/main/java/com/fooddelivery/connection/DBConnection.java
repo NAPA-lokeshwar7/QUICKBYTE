@@ -5,8 +5,6 @@ import java.sql.DriverManager;
 
 public class DBConnection {
 
-    private static Connection con;
-
     public static Connection getConnection() {
 
         try {
@@ -22,7 +20,10 @@ public class DBConnection {
             String url = "jdbc:mysql://" + host + ":" + port + "/" + database
                     + "?sslMode=REQUIRED";
 
-            con = DriverManager.getConnection(
+            System.out.println("Connecting to database: "
+                    + host + ":" + port + "/" + database);
+
+            return DriverManager.getConnection(
                     url,
                     username,
                     password
@@ -30,9 +31,11 @@ public class DBConnection {
 
         } catch (Exception e) {
 
+            System.err.println("DATABASE CONNECTION FAILED:");
             e.printStackTrace();
-        }
 
-        return con;
+            throw new RuntimeException(
+                    "Unable to connect to database", e);
+        }
     }
 }
