@@ -3,8 +3,7 @@ FROM tomcat:10.1-jdk21-temurin
 # Remove Tomcat's default application
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Copy our application as the ROOT application
-COPY FoodDeliveryApp.war /usr/local/tomcat/webapps/ROOT.war
+ADD https://github.com/NAPA-lokeshwar7/QUICKBYTE/releases/download/v1.0/FoodDeliveryApp.war /usr/local/tomcat/webapps/ROOT.war
 
 # Render uses port 10000 by default
 EXPOSE 10000
